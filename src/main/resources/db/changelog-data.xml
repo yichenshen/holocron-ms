@@ -60,5 +60,8 @@
     <changeSet id="1002" author="yichenshen">
         <sqlFile path="db/data/additions/1002-mastery-books.sql"/>
     </changeSet>
+    <changeSet id="1003" author="yichenshen">
+        <sqlFile path="db/data/additions/1003-narcain-10-scrolls.sql"/>
+    </changeSet>
 
 </databaseChangeLog>
