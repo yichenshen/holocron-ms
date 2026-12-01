@@ -63,5 +63,8 @@
     <changeSet id="1003" author="yichenshen">
         <sqlFile path="db/data/additions/1003-narcain-10-scrolls.sql"/>
     </changeSet>
+    <changeSet id="1004" author="yichenshen">
+        <sqlFile path="db/data/additions/1004-face-accessory.sql"/>
+    </changeSet>
 
 </databaseChangeLog>
