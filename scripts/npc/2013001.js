@@ -88,8 +88,14 @@ function action(mode, type, selection) {
                 }
                 break;
             case 920010200: //walkway
-                if (!cm.haveItem(4001050, 30)) {
-                    cm.sendOk("Gather the 30 Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
+                var players = eim.getPlayerCount();
+                var needed = 30;
+                if (players < 5) {
+                    needed = needed / 5 * players;
+                }
+ 
+                if (!cm.haveItem(4001050, needed)) {
+                    cm.sendOk("Gather the " + needed + " Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
                 } else {
                     cm.sendOk("You got them all! Here, the 1st statue piece.");
                     cm.removeAll(4001050);
@@ -134,7 +140,7 @@ function action(mode, type, selection) {
                 break;
             case 920010500: //sealed
                 if (eim.getIntProperty("statusStg4") == -1) {
-                    var total = 3;
+                    var total = Math.min(3, eim.getPlayerCount());
                     for (var i = 0; i < 2; i++) {
                         var rnd = Math.round(Math.random() * total);
                         total -= rnd;
@@ -148,13 +154,14 @@ function action(mode, type, selection) {
                 if (eim.getIntProperty("statusStg4") == 0) {
                     var players = Array();
                     var total = 0;
+                    var totalExpected = Math.min(3, eim.getPlayerCount());
                     for (var i = 0; i < 3; i++) {
                         var z = cm.getMap().getNumPlayersInArea(i);
                         players.push(z);
                         total += z;
                     }
-                    if (total != 3) {
-                        cm.sendOk("There needs to be exactly 3 players on these platforms.");
+                    if (total != totalExpected) {
+                        cm.sendOk("There needs to be exactly " + totalExpected + " players on these platforms.");
                     } else {
                         var num_correct = 0;
                         for (var i = 0; i < 3; i++) {
@@ -182,9 +189,14 @@ function action(mode, type, selection) {
                 cm.dispose();
                 break;
             case 920010600: //lounge
+                // Reduced to 30 due to client weirdness with dark room
+                var players = eim.getPlayerCount();
+                var needed = 30;
+                needed = needed / 3 * Math.ceil(players / 2);
+ 
                 if (eim.getIntProperty("statusStg5") == -1) {
-                    if (!cm.haveItem(4001052, 40)) {
-                        cm.sendOk("Gather the 40 Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
+                    if (!cm.haveItem(4001052, needed)) {
+                        cm.sendOk("Gather the " + needed + " Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
                     } else {
                         cm.sendOk("You got them all! Here, the 5th statue piece.");
                         cm.removeAll(4001052);
@@ -246,6 +258,11 @@ function action(mode, type, selection) {
 
                     if (total != 2) {
                         cm.sendOk("There needs to be exactly 2 levers at the top of the map pushed on.");
+                    } else if (eim.getPlayerCount() == 1) {
+                        cm.sendOk("You found the right combination! Retrieve the statue piece from inside it!");
+                        cm.getMap().getReactorByName("stone6").forceHitReactor(1);
+                        eim.giveEventPlayersExp(3500);
+                        clearStage(6, eim);
                     } else {
                         var num_correct = 0;
                         var psh_correct = 0;

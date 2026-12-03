@@ -162,6 +162,9 @@ function setup(level, lobbyid) {
     var d = new Date();
     eim.getInstanceMap(920010400).getReactorByName("music").setEventState(d.getDay());
 
+    if (eim.getPlayerCount() <= 3) {
+        eventTime = eventTime * 2;
+    }
     eim.startEventTimer(eventTime * 60000);
     setEventRewards(eim);
     setEventExclusives(eim);
