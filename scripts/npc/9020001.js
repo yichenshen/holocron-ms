@@ -125,7 +125,7 @@ function start() {
 
 function stage1(stage, curMap, eim) {
     var numpasses = eim.getPlayerCount() - 1;     // minus leader, at least 2
-    if (eim.getPlayerCount <= 2) {
+    if (eim.getPlayerCount() <= 2) {
         numpasses = eim.getPlayerCount();
     }
 
