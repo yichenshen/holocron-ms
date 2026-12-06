@@ -66,5 +66,8 @@
     <changeSet id="1004" author="yichenshen">
         <sqlFile path="db/data/additions/1004-face-accessory.sql"/>
     </changeSet>
+    <changeSet id="1005" author="yichenshen">
+        <sqlFile path="db/data/additions/1005-move-items.sql"/>
+    </changeSet>
 
 </databaseChangeLog>
