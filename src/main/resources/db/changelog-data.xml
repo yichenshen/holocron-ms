@@ -70,7 +70,7 @@
         <sqlFile path="db/data/additions/1005-move-items.sql"/>
     </changeSet>
     <changeSet id="1006" author="yichenshen">
-        <sqlFile path="db/data/additions/1006-bfc.sql"/>
+        <sqlFile path="db/data/additions/1006-cwkpq.sql"/>
     </changeSet>
 
 </databaseChangeLog>
