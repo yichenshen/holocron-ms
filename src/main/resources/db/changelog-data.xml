@@ -72,5 +72,9 @@
     <changeSet id="1006" author="yichenshen">
         <sqlFile path="db/data/additions/1006-cwkpq.sql"/>
     </changeSet>
+    <changeSet id="1007" author="yichenshen">
+        <sqlFile path="db/data/additions/1007-rings-and-scrolls.sql"/>
+    </changeSet>
+
 
 </databaseChangeLog>
